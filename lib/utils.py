@@ -1,6 +1,6 @@
 import os
 
-def load_input(day):
+def loadInput(day: str) -> str:
     input_path = f"inputs/day{day}.txt"
     if not os.path.exists(input_path):
         raise FileNotFoundError(f"Can't find it mate. u_u (Input file for day {day} does not exist.)")
