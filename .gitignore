@@ -1,3 +1,5 @@
 *.vscode
 *-workspace
 *.cpython*
+*.txt
+!*-ex.txt
