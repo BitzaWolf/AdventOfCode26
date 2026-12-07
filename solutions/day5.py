@@ -1,10 +1,11 @@
 from lib.utils import loadInput
+from collections import deque
 
 possibleNumbers = set()
 buttons = []
 
 def main():
-    inputData = loadInput("5-ex").split(' ')
+    inputData = loadInput("5").split(' ')
     for raw in inputData:
         butt = raw[1:-1]
         if (butt == "oct"):
@@ -43,18 +44,16 @@ def main():
     print(sum(possibleNumbers))
 
     possibleNumbers.clear()
-    recurseButtons(0)
+    possibleNumbers.add(0)
+    numsToCheck = deque([0])
+    while numsToCheck:
+        cur = numsToCheck.popleft()
+        for butt in buttons:
+            temp = butt(cur)
+            if (temp <= 9999 and temp not in possibleNumbers):
+                possibleNumbers.add(temp)
+                numsToCheck.append(temp)
     print(sum(possibleNumbers))
-
-def recurseButtons(num: int):
-    if (num > 9999 or num in possibleNumbers):
-        return
-
-    possibleNumbers.add(num)
-
-    for i in buttons:
-        temp = i(num)
-        recurseButtons(temp)
     
 
 def toOct(num: int) -> int:
